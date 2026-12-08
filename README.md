@@ -161,7 +161,7 @@ Aplikasi ini dirancang dengan prinsip **privacy-first**. Kami menjamin:
 - **Interaksi lokal**: Semua komunikasi hanya terjadi antara ponsel Anda dan modem Huawei di jaringan lokal (LAN/WiFi).
 - **Sumber Terbuka**: Kode sumber aplikasi ini terbuka dan dapat diudit oleh siapa saja.
 
-> **Mendukung Pengembang**: Untuk menjaga aplikasi tetap gratis dan aktif dikembangkan, aplikasi menampilkan iklan secara **random** (tidak setiap hari). Iklan hanya muncul sesekali untuk mendukung biaya pengembangan dan pemeliharaan server push notification.
+> **Tanpa iklan**: Versi ini tidak menampilkan iklan sama sekali.
 
 ---
 

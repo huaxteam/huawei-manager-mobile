@@ -16,7 +16,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '@/theme';
 import { useTranslation } from '@/i18n';
 import { ConnectedDevice } from '@/types';
-import { MeshGradientBackground, AdNative, BouncingDots, ModalHeader } from '@/components';
+import { MeshGradientBackground, BouncingDots, ModalHeader } from '@/components';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 
@@ -168,7 +168,6 @@ export function DeviceDetailModal({
                         </View>
 
                         <View style={{ paddingHorizontal: 4 }}>
-                            <AdNative />
                         </View>
 
                         <View style={styles.section}>

@@ -17,10 +17,8 @@ import { PageSheetModal } from './PageSheetModal';
 import { SelectionModal } from './SelectionModal';
 import { ThemedAlertHelper } from './ThemedAlert';
 import { BouncingDots } from './LoadingIndicators';
-import { AdNative } from './AdBanner';
 import { SignalInfo } from '@/types';
 import { ModemService } from '@/services/modem.service';
-import { showInterstitial } from '@/services/ad.service';
 
 interface SignalPointingModalProps {
     visible: boolean;
@@ -301,21 +299,17 @@ export function SignalPointingModal({ visible, onClose }: SignalPointingModalPro
     };
 
     const handleClose = () => {
-        showInterstitial(onClose);
+        onClose();
     };
 
     const handleAntennaChange = async (mode: string) => {
         if (!modemService) return;
-        const changed = mode !== antennaMode;
         setShowAntennaModal(false);
         setIsChangingAntenna(true);
         try {
             await modemService.setAntennaMode(mode as 'auto' | 'internal' | 'external');
             setAntennaMode(mode);
             ThemedAlertHelper.alert(t('common.success'), t('settings.antennaModeChanged'));
-            if (changed) {
-                showInterstitial(() => { });
-            }
         } catch {
             ThemedAlertHelper.alert(t('common.error'), t('alerts.failedChangeAntenna'));
         } finally {
@@ -446,7 +440,6 @@ export function SignalPointingModal({ visible, onClose }: SignalPointingModalPro
                         </Card>
 
                         <View style={{ paddingHorizontal: 4, marginTop: 16 }}>
-                            <AdNative />
                         </View>
 
                         <Card style={{ marginTop: spacing.md }}>

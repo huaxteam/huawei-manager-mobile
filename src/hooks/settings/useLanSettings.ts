@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import { useAuthStore } from '@/stores/auth.store';
 import { NetworkSettingsService } from '@/services/network.settings.service';
 import { ThemedAlertHelper } from '@/components';
-import { showInterstitial } from '@/services/ad.service';
 
 type EthernetMode = 'auto' | 'lan_only' | 'pppoe' | 'dynamic_ip' | 'pppoe_dynamic';
 
@@ -100,7 +99,6 @@ export function useLanSettings({ t }: UseLanSettingsProps) {
   const handleEthernetModeChange = async (mode: EthernetMode) => {
     if (!networkSettingsService || isChangingEthernet) return;
 
-    const changed = mode !== ethernetMode;
 
     setIsChangingEthernet(true);
     try {
@@ -109,9 +107,6 @@ export function useLanSettings({ t }: UseLanSettingsProps) {
       const settings = await networkSettingsService.getEthernetSettings();
       setEthernetStatus(settings.status);
       ThemedAlertHelper.alert(t('common.success'), t('networkSettings.profileSaved'));
-      if (changed) {
-        showInterstitial(() => {});
-      }
     } catch {
       ThemedAlertHelper.alert(t('common.error'), t('common.error'));
     } finally {
@@ -138,9 +133,7 @@ export function useLanSettings({ t }: UseLanSettingsProps) {
     setIsSavingDhcp(true);
     try {
       await networkSettingsService.setDHCPSettings(dhcpSettings);
-      showInterstitial(() => {
-        ThemedAlertHelper.alert(t('common.success'), t('networkSettings.dhcpSaved'));
-      });
+      ThemedAlertHelper.alert(t('common.success'), t('networkSettings.dhcpSaved'));
     } catch {
       ThemedAlertHelper.alert(t('common.error'), t('networkSettings.failedSaveDhcp'));
     } finally {
@@ -181,9 +174,7 @@ export function useLanSettings({ t }: UseLanSettingsProps) {
         await networkSettingsService.createAPNProfile(data);
       }
       setShowApnModal(false);
-      showInterstitial(() => {
-        ThemedAlertHelper.alert(t('common.success'), t('networkSettings.apnSaved'));
-      });
+      ThemedAlertHelper.alert(t('common.success'), t('networkSettings.apnSaved'));
       if (reloadApnTimerRef.current) clearTimeout(reloadApnTimerRef.current);
       reloadApnTimerRef.current = setTimeout(() => loadApn(networkSettingsService), 2000);
     } catch {

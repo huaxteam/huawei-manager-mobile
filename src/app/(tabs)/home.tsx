@@ -11,9 +11,7 @@ import {
   AnimatedScreen,
   RefreshIndicator,
   SignalPointingModal,
-  AdBanner,
-  AdNative,
-} from '@/components';
+  } from '@/components';
 import {
   QuickActionsCard,
   ConnectionStatusCard,
@@ -181,7 +179,6 @@ export default function HomeScreen() {
             skeleton={<ConnectionStatusSkeleton />}
           />
 
-          <AdNative />
 
           <SignalInfoCard
             t={t}
@@ -205,7 +202,6 @@ export default function HomeScreen() {
             />
           )}
 
-          <AdBanner />
 
           <WebViewLogin
             modemIp={credentials?.modemIp || '192.168.8.1'}

@@ -49,7 +49,6 @@ Pastikan smartphone terhubung ke WiFi modem Huawei.
 - Auto-refresh widget setiap jam atau manual via tombol refresh di widget.
 
 ### 💰 Ad-Supported (Free Version)
-- Aplikasi ini didukung oleh iklan (AdMob).
 - Pengguna yang menggunakan ad-blocker mungkin perlu menonaktifkan ad-blocker untuk mendukung pengembangan (opsional).
 
 ---

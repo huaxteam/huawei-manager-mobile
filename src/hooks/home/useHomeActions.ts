@@ -2,7 +2,6 @@ import { useState, useRef, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ModemService } from '@/services/modem.service';
 import { ThemedAlertHelper, ToastHelper } from '@/components';
-import { showRewarded } from '@/services/ad.service';
 
 interface UseHomeActionsProps {
   modemService: ModemService | null;
@@ -63,8 +62,7 @@ export function useHomeActions({
         onPress: () => {
           ToastHelper.info(t('alerts.ipChangeStartedMessage'));
 
-          showRewarded(
-            async () => {
+          (async () => {
               setIsChangingIp(true);
 
               modemService.triggerPlmnScan().catch(() => {});
@@ -78,9 +76,8 @@ export function useHomeActions({
                   loadData(modemService);
                 }
               }, 45000);
-            },
-            () => ToastHelper.warning(t('ads.watchAdToAccess'))
-          );
+          })();
+
         },
       },
     ]);

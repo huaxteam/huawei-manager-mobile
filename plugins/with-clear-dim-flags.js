@@ -1,8 +1,7 @@
 // Config plugin: clear stale Android window dim/brightness state.
 //
 // Root cause: on some OEM ROMs (MIUI, ColorOS, OxygenOS, …), when a
-// full-screen RN Modal or a Google Mobile Ads full-screen window (App Open Ad,
-// consent form, interstitial) closes, the WindowManager leaves the activity
+// full-screen RN Modal closes, the WindowManager leaves the activity
 // window dimmed (FLAG_DIM_BEHIND) or with an overridden screenBrightness. The
 // stale dim/brightness persists until the activity is recreated (force-stop),
 // which users see as "the screen dims on open until I restart the app".
@@ -42,7 +41,7 @@ const WINDOW_RESET = `
       window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND)
       // Some OEMs or libraries set FLAG_SECURE; explicitly clear it here.
       window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
-      // Reset screenBrightness to system default if an ad/overlay overrode it.
+      // Reset screenBrightness to system default if an overlay overrode it.
       val attrs = window.attributes
       if (attrs.screenBrightness in 0f..1f) {
         attrs.screenBrightness = -1f

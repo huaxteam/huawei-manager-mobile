@@ -18,8 +18,7 @@ import {
   AnimatedScreen,
   BouncingDots,
   RefreshIndicator,
-  AdNative,
-} from '@/components';
+  } from '@/components';
 import {
   SMSListItem,
   SMSStatsCard,
@@ -284,13 +283,11 @@ export default function SMSScreen() {
                       isSelected={selectedIds.has(key)}
                       onToggleSelect={toggleSelect}
                     />
-                    {index === 3 && <SMSListItem isAd={true} />}
                   </React.Fragment>
                 ))}
               </View>
             )}
 
-            <AdNative />
           </ScrollView>
 
           {isSelectionMode && (
@@ -411,7 +408,6 @@ export default function SMSScreen() {
               />
             </View>
             <View style={{ paddingHorizontal: 16, marginTop: 24 }}>
-              <AdNative />
             </View>
           </View>
 

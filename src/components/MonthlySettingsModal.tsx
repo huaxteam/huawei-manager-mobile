@@ -17,7 +17,6 @@ import { useTranslation } from '@/i18n';
 import { MeshGradientBackground } from './MeshGradientBackground';
 import { ThemedSwitch } from './ThemedSwitch';
 import { ThemedAlertHelper } from './ThemedAlert';
-import { AdNative } from './AdBanner';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ModalButton } from './ModalButton';
 import { ModalHeader } from './ModalHeader';
@@ -256,7 +255,6 @@ export function MonthlySettingsModal({
                                 </View>
                             </View>
 
-                            <AdNative />
 
                             {/* Monthly Data Plan */}
                             <View style={[styles.sectionCard, {

@@ -9,7 +9,7 @@ import {
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '@/theme';
 import { useTranslation } from '@/i18n';
-import { MeshGradientBackground, ThemedSwitch, BouncingDots, AnimatedScreen, AdNative, PageSheetModal, Button } from '@/components';
+import { MeshGradientBackground, ThemedSwitch, BouncingDots, AnimatedScreen, PageSheetModal, Button } from '@/components';
 import { SettingsSection, SettingsItem, PageHeader, ProfileEditModal } from '@/components/settings';
 import { useSystemSettings } from '@/hooks/settings';
 
@@ -147,7 +147,6 @@ export default function SystemSettingsScreen() {
                     </SettingsSection>
 
                     <View style={{ paddingHorizontal: 16}}>
-                        <AdNative />
                     </View>
 
                     <ProfileEditModal

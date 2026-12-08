@@ -22,7 +22,6 @@ export * from './AnimatedSplashScreen';
 export * from './LoadingIndicators';
 export * from './RefreshIndicator';
 export * from './SignalPointingModal';
-export * from './AdBanner';
 export * from './ChangelogModal';
 export * from './UpdateAvailableModal';
 export * from './SignalBubble';

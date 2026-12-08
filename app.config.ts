@@ -68,14 +68,6 @@ export default ({ config }: ConfigContext): ExpoConfig => {
 # React Native Reanimated
 -keep class com.swmansion.reanimated.** { *; }
 
-# React Native Google Mobile Ads
--keep class com.google.android.gms.ads.** { *; }
--keep class com.google.android.gms.common.** { *; }
--keep class com.google.android.gms.internal.ads.** { *; }
--keep class com.google.android.** { *; }
--keep class com.google.ads.** { *; }
--dontwarn com.google.android.gms.ads.**
-
 # Expo modules
 -keep class expo.modules.** { *; }
 -keep class org.unimodules.** { *; }
@@ -126,12 +118,6 @@ export default ({ config }: ConfigContext): ExpoConfig => {
             ['react-native-android-widget', widgetConfig],
             'expo-mail-composer',
             [
-                'react-native-google-mobile-ads',
-                {
-                    androidAppId: process.env.ADMOB_ANDROID_APP_ID || 'ca-app-pub-3940256099942544~3347511713',
-                },
-            ],
-            [
                 'expo-splash-screen',
                 {
                     image: './assets/logo.png',
@@ -139,8 +125,16 @@ export default ({ config }: ConfigContext): ExpoConfig => {
                     backgroundColor: '#ffffff',
                 },
             ],
-            '@react-native-firebase/app',
-            '@react-native-firebase/messaging',
+            // NOTE (ad-free build): Firebase plugins removed — google-services.json
+            // is a CI secret not present in this checkout, and prebuild fails
+            // without it. @react-native-firebase deps stay installed and all
+            // messaging() calls are already wrapped in try/catch, so FCM push
+            // is silently unavailable in this build while local notifications
+            // (expo-notifications) keep working. Restore the two plugin lines
+            // below + android.googleServicesFile once a real google-services.json
+            // is available.
+            // '@react-native-firebase/app',
+            // '@react-native-firebase/messaging',
         ],
         ios: {
             supportsTablet: true,
@@ -153,7 +147,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
             predictiveBackGestureEnabled: false,
             package: isDev ? 'com.alrescha79.hmmobile.dev' : 'com.alrescha79.hmmobile',
             versionCode: parseInt(process.env.ANDROID_VERSION_CODE || '1', 10),
-            googleServicesFile: './google-services.json',
+            // googleServicesFile removed in this build — see Firebase note above.
+            // googleServicesFile: './google-services.json',
             permissions: [
                 'android.permission.REQUEST_INSTALL_PACKAGES',
             ],
@@ -165,11 +160,6 @@ export default ({ config }: ConfigContext): ExpoConfig => {
             eas: {
                 projectId: '930db156-f012-4b37-809c-d023a044d3b3',
             },
-            admobBannerUnitId: process.env.ADMOB_BANNER_UNIT_ID || '',
-            admobNativeAdvancedUnitId: process.env.ADMOB_NATIVE_ADVANCED_UNIT_ID || '',
-            admobInterstitialUnitId: process.env.ADMOB_INTERSTITIAL_UNIT_ID || '',
-            admobRewardedUnitId: process.env.ADMOB_REWARDED_UNIT_ID || '',
-            admobAppOpenUnitId: process.env.ADMOB_APP_OPEN_UNIT_ID || '',
         },
     };
 

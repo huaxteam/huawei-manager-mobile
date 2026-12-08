@@ -4,7 +4,6 @@ import { useAuthStore } from '@/stores/auth.store';
 import { useModemProfileStore } from '@/stores/modem-profile.store';
 import { ModemService } from '@/services/modem.service';
 import { ThemedAlertHelper, ToastHelper } from '@/components';
-import { showInterstitial } from '@/services/ad.service';
 import { getModemProfilePassword } from '@/utils/storage';
 
 interface UseSystemSettingsProps {
@@ -119,7 +118,6 @@ export function useSystemSettings({ t }: UseSystemSettingsProps) {
         try {
             await modemService.setTimeSettings({ sntpEnabled: enabled });
             setSntpEnabled(enabled);
-            showInterstitial(() => {});
         } catch {
             ThemedAlertHelper.alert(t('common.error'), t('common.error'));
         } finally {
@@ -133,7 +131,6 @@ export function useSystemSettings({ t }: UseSystemSettingsProps) {
         try {
             await modemService.setTimeSettings({ timezone: tz });
             setTimezone(tz);
-            showInterstitial(() => {});
         } catch {
             ThemedAlertHelper.alert(t('common.error'), t('common.error'));
         }
@@ -152,7 +149,6 @@ export function useSystemSettings({ t }: UseSystemSettingsProps) {
                         if (modemService) {
                             try {
                                 await modemService.reboot();
-                                showInterstitial(() => {});
                                 ToastHelper.success(t('settings.rebootSuccess'));
                             } catch {
                                 ToastHelper.error(t('alerts.failedReboot'));
@@ -198,7 +194,6 @@ export function useSystemSettings({ t }: UseSystemSettingsProps) {
                         if (modemService) {
                             try {
                                 await modemService.resetFactorySettings();
-                                showInterstitial(() => {});
                                 ToastHelper.success(t('settings.resetSuccess'));
                             } catch {
                                 ToastHelper.error(t('alerts.failedReset'));

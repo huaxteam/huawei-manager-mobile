@@ -6,7 +6,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useTranslation, TranslationKey } from '@/i18n';
 import { useTheme } from '@/theme';
 import { useModemStore } from '@/stores/modem.store';
-import { AnimatedScreen, MeshGradientBackground, Card, BtsMapWebView, BouncingDots, ToastHelper, AdBanner } from '@/components';
+import { AnimatedScreen, MeshGradientBackground, Card, BtsMapWebView, BouncingDots, ToastHelper } from '@/components';
 import { PageHeader } from '@/components/settings';
 import { parseCellIdString, calculateDistanceKm, calculateBearing, normalizeBearing, bearingToCompass } from '@/utils/geoMath';
 import { fetchBtsCoordinates, fetchNearbyTowers, getBtsRateLimit, NearbyTower, BtsCoordinates, BTS_SEARCH_RADIUS_KM } from '@/services/btsService';
@@ -325,7 +325,6 @@ const formatRetry = (seconds: number): string => {
                 </View>
 
                 <View style={{ marginTop: spacing.sm }}>
-                    <AdBanner />
                 </View>
 
                 <Card style={[styles.card, { marginBottom: insets.bottom + spacing.sm }]}>

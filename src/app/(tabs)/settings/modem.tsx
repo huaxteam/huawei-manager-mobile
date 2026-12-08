@@ -13,10 +13,8 @@ import {
   MeshGradientBackground,
   BouncingDots,
   AnimatedScreen,
-  AdNative,
-} from '@/components';
+  } from '@/components';
 import { SettingsSection, SettingsItem, PageHeader } from '@/components/settings';
-import { showInterstitial } from '@/services/ad.service';
 
 const ANTENNA_MODES = [
   { value: 'auto', labelKey: 'settings.antennaAuto', icon: 'settings-input-antenna' as const },
@@ -160,16 +158,12 @@ export default function ModemSettingsScreen() {
   const handleAntennaChange = async (mode: 'auto' | 'internal' | 'external') => {
     if (!modemService || isChangingAntenna) return;
 
-    const changed = mode !== antennaMode;
 
     setIsChangingAntenna(true);
     try {
       await modemService.setAntennaMode(mode);
       setAntennaMode(mode);
       ToastHelper.success(t('settings.antennaModeChanged'));
-      if (changed) {
-        showInterstitial(() => {});
-      }
     } catch {
       ToastHelper.error(t('alerts.failedChangeAntenna'));
     } finally {
@@ -240,7 +234,6 @@ export default function ModemSettingsScreen() {
           </SettingsSection>
 
           <View style={{ paddingHorizontal: 16 }}>
-            <AdNative />
           </View>
 
           <SettingsSection title={t('settings.antennaSettings')}>

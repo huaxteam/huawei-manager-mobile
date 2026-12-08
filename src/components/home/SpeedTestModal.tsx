@@ -18,8 +18,6 @@ import Reanimated, {
 import { useTheme } from '@/theme';
 import { useTranslation } from '@/i18n';
 import { ModalBackground } from '../ModalBackground';
-import { showInterstitial } from '@/services/ad.service';
-import { AdNative } from '@/components';
 
 interface SpeedTestModalProps {
     visible: boolean;
@@ -523,7 +521,6 @@ export const SpeedTestModal: React.FC<SpeedTestModalProps> = ({ visible, onClose
     };
 
     const handleClose = () => {
-        const wasComplete = phase === 'complete';
         if (isRunning) stopSpeedtest();
         setPhase('idle');
         setProgress(0);
@@ -533,11 +530,7 @@ export const SpeedTestModal: React.FC<SpeedTestModalProps> = ({ visible, onClose
         setClientIp('');
         setIspInfo('');
         setProviderHostname('');
-        if (wasComplete) {
-            showInterstitial(() => onClose());
-        } else {
-            onClose();
-        }
+        onClose();
     };
 
     // Derived gauge state
@@ -615,7 +608,6 @@ export const SpeedTestModal: React.FC<SpeedTestModalProps> = ({ visible, onClose
 
                     {/* Ad */}
                     <View style={{ paddingHorizontal: 4, marginTop: spacing.sm }}>
-                        <AdNative />
                     </View>
 
                     {/* Results */}

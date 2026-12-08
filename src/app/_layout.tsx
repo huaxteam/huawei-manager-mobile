@@ -18,7 +18,6 @@ import { requestNotificationPermissions, getNotificationSettings, syncClearHisto
 import * as NavigationBar from 'expo-navigation-bar';
 import { useFonts, Doto_700Bold } from '@expo-google-fonts/doto';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
-import { initAdMob, showAppOpenAd } from '@/services/ad.service';
 import { useModemStore } from '@/stores/modem.store';
 import { useDebugStore } from '@/stores/debug.store';
 import { installConsoleInterceptor, uninstallConsoleInterceptor } from '@/utils/debug-logger';
@@ -60,7 +59,6 @@ export default function RootLayout() {
 
     const appStateRef = useRef<AppStateStatus>(AppState.currentState);
     const backgroundTimeRef = useRef<number>(0);
-    const lastAppOpenShowTimeRef = useRef<number>(0);
     const [, setIsRestoringSession] = useState(false);
     const [authReady, setAuthReady] = useState(false);
 
@@ -194,7 +192,6 @@ export default function RootLayout() {
 
     useEffect(() => {
         const initializeApp = async () => {
-            initAdMob();
             initializeLanguage();
 
             await loadCredentials();
@@ -248,15 +245,6 @@ export default function RootLayout() {
             appStateRef.current = nextAppState;
 
             if (previousState.match(/inactive|background/) && nextAppState === 'active') {
-                const now = Date.now();
-                const timeInBackground = now - backgroundTimeRef.current;
-                const timeSinceLastAd = now - lastAppOpenShowTimeRef.current;
-
-                if (backgroundTimeRef.current > 0 && timeInBackground > 15000 && timeSinceLastAd > 60000) {
-                    lastAppOpenShowTimeRef.current = now;
-                    showAppOpenAd();
-                }
-
                 const { credentials, isAuthenticated } = useAuthStore.getState();
 
                 if (credentials && isAuthenticated) {

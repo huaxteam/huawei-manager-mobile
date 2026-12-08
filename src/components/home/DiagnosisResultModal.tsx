@@ -9,7 +9,6 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '@/theme';
 import { useTranslation } from '@/i18n';
 import { ModalBackground } from '../ModalBackground';
-import { showInterstitial } from '@/services/ad.service';
 import { ModalButton } from '../ModalButton';
 
 interface DiagnosisResultModalProps {
@@ -35,7 +34,7 @@ export function DiagnosisResultModal({
     const { t } = useTranslation();
 
     const handleClose = () => {
-        showInterstitial(onClose);
+        onClose();
     };
 
     return (

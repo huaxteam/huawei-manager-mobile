@@ -11,7 +11,7 @@ import {
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '@/theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Card, CardHeader, ToastHelper, MeshGradientBackground, AnimatedScreen, ThemedSwitch, RefreshIndicator, AdBanner, AdNative } from '@/components';
+import { Card, CardHeader, ToastHelper, MeshGradientBackground, AnimatedScreen, ThemedSwitch, RefreshIndicator } from '@/components';
 import { ConnectedDevicesList, BlockedDevicesList, GuestWiFiSettings, WiFiEditSettings, ParentalControlCard, WiFiSettingsSkeleton, ConnectedDevicesSkeleton, GuestWiFiSkeleton, ParentalControlSkeleton, wifiStyles as styles, DeviceDetailModal, ParentalProfileModal } from '@/components/wifi';
 import { useAuthStore } from '@/stores/auth.store';
 import { useWiFiStore } from '@/stores/wifi.store';
@@ -267,7 +267,6 @@ export default function WiFiScreen() {
             </Card>
           )}
 
-          <AdNative />
 
           <ConnectedDevicesList
             t={t}
@@ -330,7 +329,6 @@ export default function WiFiScreen() {
             getDayName={parentalHook.getDayName}
           />
 
-          <AdBanner />
 
           <DeviceDetailModal
             visible={wifiDevicesHook.showDeviceDetailModal}

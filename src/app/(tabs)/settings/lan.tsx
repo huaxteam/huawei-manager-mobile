@@ -10,7 +10,7 @@ import {
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '@/theme';
 import { useTranslation } from '@/i18n';
-import { Button, SelectionModal, MeshGradientBackground, ThemedSwitch, BouncingDots, AnimatedScreen, AdNative } from '@/components';
+import { Button, SelectionModal, MeshGradientBackground, ThemedSwitch, BouncingDots, AnimatedScreen } from '@/components';
 import { InfoRow, SettingsSection, SettingsItem, PageHeader, ApnModal } from '@/components/settings';
 import { useLanSettings } from '@/hooks/settings';
 
@@ -156,7 +156,6 @@ export default function LanSettingsScreen() {
                     </SettingsSection>
 
                     <View style={{ paddingHorizontal: 16}}>
-                        <AdNative />
                     </View>
 
                     <SettingsSection title={t('networkSettings.apnProfiles')}>

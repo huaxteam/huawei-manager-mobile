@@ -18,8 +18,7 @@ import {
     Button,
     Card,
     ToastHelper,
-    AdNative,
-} from '@/components';
+    } from '@/components';
 import { KeyboardAnimatedView } from '@/components/sms/KeyboardAnimatedView';
 import { PageHeader } from '@/components/settings';
 import { sendFeedback } from '@/services/feedback.service';
@@ -332,7 +331,6 @@ export default function FeedbackScreen() {
 
                         {/* Native ad */}
                         <View style={{ marginTop: 16 }}>
-                            <AdNative />
                         </View>
                     </ScrollView>
                 </KeyboardAnimatedView>

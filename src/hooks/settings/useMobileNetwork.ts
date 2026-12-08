@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { useAuthStore } from '@/stores/auth.store';
 import { ModemService } from '@/services/modem.service';
 import { ThemedAlertHelper, ToastHelper, getSelectedBandsDisplay } from '@/components';
-import { showInterstitial } from '@/services/ad.service';
 
 interface UseMobileNetworkProps {
     t: (key: string, options?: any) => string;
@@ -83,7 +82,6 @@ export function useMobileNetwork({ t }: UseMobileNetworkProps) {
         try {
             await modemService.setMonthlyDataSettings(settings);
             setMonthlySettings(settings);
-            showInterstitial(() => {});
             ToastHelper.success(t('home.monthlySettingsSaved'));
         } catch {
             ToastHelper.error(t('home.failedSaveMonthlySettings'));
@@ -117,7 +115,6 @@ export function useMobileNetwork({ t }: UseMobileNetworkProps) {
         try {
             await modemService.toggleMobileData(value);
             setMobileDataEnabled(value);
-            showInterstitial(() => { });
         } catch {
             ThemedAlertHelper.alert(t('common.error'), t('alerts.failedToggleData'));
             setMobileDataEnabled(!value);
@@ -132,7 +129,6 @@ export function useMobileNetwork({ t }: UseMobileNetworkProps) {
         try {
             await modemService.setDataRoaming(value);
             setDataRoamingEnabled(value);
-            showInterstitial(() => { });
         } catch {
             ThemedAlertHelper.alert(t('common.error'), t('common.error'));
             setDataRoamingEnabled(!value);
@@ -147,7 +143,6 @@ export function useMobileNetwork({ t }: UseMobileNetworkProps) {
         try {
             await modemService.setAutoNetwork(value);
             setAutoNetworkEnabled(value);
-            showInterstitial(() => { });
         } catch {
             ToastHelper.error(t('common.error'));
             setAutoNetworkEnabled(!value);
@@ -159,7 +154,6 @@ export function useMobileNetwork({ t }: UseMobileNetworkProps) {
     const handleNetworkModeChange = async (mode: string) => {
         if (!modemService) return;
 
-        const changed = mode !== networkMode;
 
         setShowNetworkModeModal(false);
         setIsChangingNetwork(true);
@@ -167,9 +161,6 @@ export function useMobileNetwork({ t }: UseMobileNetworkProps) {
             await modemService.setNetworkMode(mode);
             setNetworkMode(mode);
             ToastHelper.success(t('settings.networkModeChanged'));
-            if (changed) {
-                showInterstitial(() => { });
-            }
         } catch (error: any) {
             let errorMessage = t('alerts.failedChangeNetwork');
             if (error?.huaweiErrorCode === '100003') {

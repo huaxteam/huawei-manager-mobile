@@ -11,11 +11,10 @@ import Constants from 'expo-constants';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme, ACCENT_PRESETS } from '@/theme';
 import { useTranslation } from '@/i18n';
-import { SelectionModal, MeshGradientBackground, AnimatedScreen, ThemedSwitch, ThemedAlertHelper, ToastHelper, BouncingDots, AdBanner, AdNative } from '@/components';
+import { SelectionModal, MeshGradientBackground, AnimatedScreen, ThemedSwitch, ThemedAlertHelper, ToastHelper, BouncingDots } from '@/components';
 import { SettingsSection, SettingsItem, PageHeader } from '@/components/settings';
 import { useThemeStore } from '@/stores/theme.store';
 import { useDebugStore } from '@/stores/debug.store';
-import { showInterstitial } from '@/services/ad.service';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function SettingsIndex() {
@@ -90,7 +89,6 @@ export default function SettingsIndex() {
                     </SettingsSection>
 
                     <View style={{ marginHorizontal: 16 }}>
-                        <AdNative />
                     </View>
 
                     <SettingsSection title={t('settings.application')}>
@@ -353,7 +351,6 @@ export default function SettingsIndex() {
                     </SettingsSection>
 
                     <View style={{ marginHorizontal: 16 }}>
-                        <AdBanner />
                     </View>
 
                     <SelectionModal
@@ -366,12 +363,8 @@ export default function SettingsIndex() {
                         ]}
                         selectedValue={themeMode}
                         onSelect={(val) => {
-                            const changed = val !== themeMode;
                             setThemeMode(val);
                             setShowThemeModal(false);
-                            if (changed) {
-                                showInterstitial(() => { });
-                            }
                         }}
                         onClose={() => setShowThemeModal(false)}
                     />
@@ -385,12 +378,8 @@ export default function SettingsIndex() {
                         ]}
                         selectedValue={language}
                         onSelect={(val) => {
-                            const changed = val !== language;
                             setLanguage(val);
                             setShowLanguageModal(false);
-                            if (changed) {
-                                showInterstitial(() => { });
-                            }
                         }}
                         onClose={() => setShowLanguageModal(false)}
                     />
@@ -404,12 +393,8 @@ export default function SettingsIndex() {
                         ]}
                         selectedValue={usageCardStyle}
                         onSelect={(val) => {
-                            const changed = val !== usageCardStyle;
                             setUsageCardStyle(val as 'split' | 'compact');
                             setShowUsageModal(false);
-                            if (changed) {
-                                showInterstitial(() => { });
-                            }
                         }}
                         onClose={() => setShowUsageModal(false)}
                     />
@@ -424,12 +409,8 @@ export default function SettingsIndex() {
                         }))}
                         selectedValue={accentColor}
                         onSelect={(val) => {
-                            const changed = val !== accentColor;
                             setAccentColor(val);
                             setShowAccentModal(false);
-                            if (changed) {
-                                showInterstitial(() => { });
-                            }
                         }}
                         onClose={() => setShowAccentModal(false)}
                     />

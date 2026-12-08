@@ -6,7 +6,7 @@ import Animated from 'react-native-reanimated';
 import { useTheme } from '@/theme';
 import { useTranslation } from '@/i18n';
 import Constants from 'expo-constants';
-import { MeshGradientBackground, AnimatedScreen, AdNative } from '@/components';
+import { MeshGradientBackground, AnimatedScreen } from '@/components';
 import { PageHeader, ReleaseNotesModal } from '@/components/settings';
 import { useUpdateCheck, useUpdateDownload } from '@/hooks/settings';
 
@@ -239,7 +239,6 @@ export default function UpdateScreen() {
                                 )}
 
                                 <View style={{ paddingHorizontal: 0, marginTop: 24, marginBottom: 12 }}>
-                                    <AdNative />
                                 </View>
 
                                 {!downloading && (

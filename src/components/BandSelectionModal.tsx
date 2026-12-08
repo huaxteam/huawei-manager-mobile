@@ -20,8 +20,6 @@ import { ThemedAlertHelper } from './ThemedAlert';
 import { ToastHelper } from './Toast';
 import { ModemService } from '@/services/modem.service';
 import { MeshGradientBackground } from './MeshGradientBackground';
-import { showInterstitial, showRewarded } from '@/services/ad.service';
-import { InlineAdNative } from './AdBanner';
 import { isSessionExpiredError } from '@/utils/huawei-error';
 
 
@@ -92,11 +90,11 @@ export function BandSelectionModal({
                 t('common.discardChangesMessage'),
                 [
                     { text: t('common.cancel'), style: 'cancel' },
-                    { text: t('common.discard'), style: 'destructive', onPress: () => showInterstitial(onClose) }
+                    { text: t('common.discard'), style: 'destructive', onPress: onClose }
                 ]
             );
         } else {
-            showInterstitial(onClose);
+            onClose();
         }
     };
 
@@ -145,8 +143,7 @@ export function BandSelectionModal({
         const changed = JSON.stringify([...selectedBandBits].sort()) !== JSON.stringify([...initialBandBits].sort());
 
         if (changed) {
-            showRewarded(
-                async () => {
+            (async () => {
                     setIsSaving(true);
                     try {
                         let lteBandValue = BigInt(0);
@@ -182,9 +179,8 @@ export function BandSelectionModal({
                     } finally {
                         setIsSaving(false);
                     }
-                },
-                () => ToastHelper.warning(t('ads.watchAdToAccess'))
-            );
+            })();
+
         } else {
             // If no changes, just close the modal
             onClose();
@@ -296,7 +292,7 @@ export function BandSelectionModal({
                         showsVerticalScrollIndicator={true}
                         contentContainerStyle={styles.listContent}
                     >
-                        {filteredBands.map((band, index) => {
+                        {filteredBands.map((band) => {
                             const isSelected = selectedBandBits.includes(band.bit);
                             return (
                                 <React.Fragment key={band.bit}>
@@ -334,7 +330,6 @@ export function BandSelectionModal({
                                             color={isSelected ? colors.primary : colors.textSecondary}
                                         />
                                     </TouchableOpacity>
-                                    {index === 3 && <InlineAdNative />}
                                 </React.Fragment>
                             );
                         })}

@@ -7,7 +7,7 @@ import {
 import { useTheme } from '@/theme';
 import { useTranslation } from '@/i18n';
 import { useRouter } from 'expo-router';
-import { BandSelectionModal, MonthlySettingsModal, SelectionModal, MeshGradientBackground, ThemedSwitch, BouncingDots, AnimatedScreen, SignalPointingModal, AdNative } from '@/components';
+import { BandSelectionModal, MonthlySettingsModal, SelectionModal, MeshGradientBackground, ThemedSwitch, BouncingDots, AnimatedScreen, SignalPointingModal } from '@/components';
 import { SettingsSection, SettingsItem, PageHeader } from '@/components/settings';
 import { useMobileNetwork } from '@/hooks/settings';
 
@@ -98,7 +98,6 @@ export default function MobileNetworkSettingsScreen() {
                     </SettingsSection>
 
                     <View style={{ paddingHorizontal: 16 }}>
-                        <AdNative />
                     </View>
 
                     <SettingsSection title={t('settings.preferredNetwork')}>

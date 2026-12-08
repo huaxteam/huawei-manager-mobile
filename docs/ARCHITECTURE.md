@@ -4,7 +4,7 @@ Aplikasi ini mengusung tema **macOS + iOS + Android** sebagai gaya visual utama.
 
 - **macOS** — Glassmorphism (blur + transparansi), rounded corners besar, card-based layout, depth layering
 - **iOS** — SF Pro typography, haptic feedback patterns, sheet/modal presentation, tab bar navigation
-- **Android** — Material icons, Android Home Screen Widgets, AdMob integration
+- **Android** — Material icons, Android Home Screen Widgets
 
 Hasil akhir: antarmuka modern yang terasa native di semua platform, dengan estetika frosted glass yang konsisten baik di light maupun dark mode.
 
@@ -40,7 +40,6 @@ Hasil akhir: antarmuka modern yang terasa native di semua platform, dengan estet
 
 ## Native Integrations
 - **react-native-android-widget** - Android Home Screen Widgets
-- **react-native-google-mobile-ads** - AdMob integration
 
 ---
 

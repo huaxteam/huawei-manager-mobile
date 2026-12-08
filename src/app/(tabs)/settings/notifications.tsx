@@ -14,14 +14,13 @@ import { useTheme } from '@/theme';
 import { useTranslation } from '@/i18n';
 import { useModemStore } from '@/stores/modem.store';
 import { useThemeStore } from '@/stores/theme.store';
-import { MeshGradientBackground, AnimatedScreen, ToastHelper, ThemedSwitch, AdNative, SelectionModal } from '@/components';
+import { MeshGradientBackground, AnimatedScreen, ToastHelper, ThemedSwitch, SelectionModal } from '@/components';
 import {
     getNotificationSettings,
     saveNotificationSettings,
     NotificationSettings,
     scheduleClearHistoryReminder,
 } from '@/services/notification.service';
-import { showInterstitial } from '@/services/ad.service';
 
 export default function NotificationSettingsScreen() {
     const router = useRouter();
@@ -64,7 +63,6 @@ export default function NotificationSettingsScreen() {
         const newSettings = { ...settings, [key]: value };
         setSettings(newSettings);
         await saveNotificationSettings(newSettings);
-        showInterstitial(() => { });
 
         if (key === 'badgesEnabled') {
             setBadgesEnabled(value);
@@ -168,7 +166,6 @@ export default function NotificationSettingsScreen() {
                     </View>
 
                     <View style={{ paddingHorizontal: 2 }}>
-                        <AdNative />
                     </View>
 
                     {/* IP Change Notification */}

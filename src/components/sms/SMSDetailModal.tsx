@@ -13,7 +13,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import dayjs from 'dayjs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme';
-import { BouncingDots, AdNative } from '@/components';
+import { BouncingDots } from '@/components';
 import { KeyboardAnimatedView } from './KeyboardAnimatedView';
 import { SMSMessage } from '@/types';
 import { smsStyles as styles } from './sms.styles';
@@ -128,7 +128,6 @@ export function SMSDetailModal({
                   </View>
                 </View>
                 <View style={{ paddingHorizontal: 16, marginTop: 24 }}>
-                  <AdNative />
                 </View>
               </>
             )}

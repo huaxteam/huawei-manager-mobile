@@ -3,7 +3,6 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useTheme } from '@/theme';
 import { SMSMessage } from '@/types';
-import { InlineAdNative } from '../AdBanner';
 
 interface SMSListItemProps {
   message?: SMSMessage;
@@ -14,7 +13,6 @@ interface SMSListItemProps {
   isSelectionMode?: boolean;
   isSelected?: boolean;
   onToggleSelect?: (message: SMSMessage) => void;
-  isAd?: boolean;
 }
 
 export const SMSListItem = React.memo(function SMSListItem({
@@ -25,13 +23,8 @@ export const SMSListItem = React.memo(function SMSListItem({
   isSelectionMode = false,
   isSelected = false,
   onToggleSelect,
-  isAd = false,
 }: SMSListItemProps) {
   const { colors, typography } = useTheme();
-
-  if (isAd) {
-    return <InlineAdNative />;
-  }
 
   if (!message) return null;
 
