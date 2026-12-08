@@ -9,7 +9,7 @@ import {
 } from 'react-native-reanimated';
 import Constants from 'expo-constants';
 
-const GITHUB_OWNER = 'alrescha79-cmd';
+const GITHUB_OWNER = 'huaxteam';
 const GITHUB_REPO = 'huawei-manager-mobile';
 
 export interface ReleaseInfo {

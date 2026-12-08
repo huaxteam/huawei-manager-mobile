@@ -623,6 +623,24 @@ export const estimateLteBandwidth = (
   if (normalizedBand === 'B85' || normalizedBand === '85') {
     return { dl: '20 MHz', ul: '20 MHz' };
   }
+  if (normalizedBand === 'B7' || normalizedBand === '7') {
+    return { dl: '20 MHz', ul: '20 MHz' };
+  }
+  if (normalizedBand === 'B2' || normalizedBand === '2') {
+    return { dl: '10 MHz', ul: '10 MHz' };
+  }
+  if (normalizedBand === 'B20' || normalizedBand === '20') {
+    return { dl: '10 MHz', ul: '10 MHz' };
+  }
+  if (normalizedBand === 'B28' || normalizedBand === '28') {
+    return { dl: '10 MHz', ul: '10 MHz' };
+  }
+  if (normalizedBand === 'B38' || normalizedBand === '38') {
+    return { dl: '20 MHz', ul: '20 MHz' };
+  }
+  if (normalizedBand === 'B41' || normalizedBand === '41') {
+    return { dl: '20 MHz', ul: '20 MHz' };
+  }
   return undefined;
 };
 

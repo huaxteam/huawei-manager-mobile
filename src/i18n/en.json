@@ -798,6 +798,21 @@
     "timeZoneHint": "Select your local time zone",
     "title": "Time Settings"
   },
+  "ussd": {
+    "codeLabel": "USSD code",
+    "codePlaceholder": "*123#",
+    "enterCode": "Enter a USSD code first",
+    "hint": "Example: *123# to check credit or data.",
+    "invalidCode": "Enter a valid USSD code, e.g. *123#",
+    "noReply": "No reply from the modem. Try again.",
+    "notSupported": "USSD is not supported on this modem",
+    "reply": "Reply",
+    "send": "Send",
+    "sending": "Sending...",
+    "subtitle": "Send a USSD code to the modem",
+    "title": "USSD",
+    "waiting": "Waiting for the modem reply..."
+  },
   "webViewLogin": {
     "attempt": "Attempt",
     "cancelConfirm": "Cancel login?",

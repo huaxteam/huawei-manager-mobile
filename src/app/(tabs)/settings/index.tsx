@@ -34,7 +34,7 @@ export default function SettingsIndex() {
     const { debugEnabled, setDebugEnabled, apiLogs, consoleLogs, sendDebugEmail, clearLogs, shareDebugLog } = useDebugStore();
 
     const handleOpenGitHub = () => {
-        router.push({ pathname: '/webview', params: { url: 'https://github.com/alrescha79-cmd', title: t('settings.developer') || 'Developer' } });
+        router.push({ pathname: '/webview', params: { url: 'https://github.com/huaxteam', title: t('settings.developer') || 'Developer' } });
     };
 
     const getThemeLabel = (mode: string) => {
@@ -181,6 +181,13 @@ export default function SettingsIndex() {
                                 </TouchableOpacity>
                             }
                         />
+                        <SettingsItem
+                            icon="dialpad"
+                            title={t('ussd.title')}
+                            subtitle={t('ussd.subtitle')}
+                            onPress={() => router.push('/ussd')}
+                            isLast
+                        />
                     </SettingsSection>
 
                     <SettingsSection title={t('settings.about')}>
@@ -193,15 +200,8 @@ export default function SettingsIndex() {
                         <SettingsItem
                             icon="person-outline"
                             title={t('settings.developer')}
-                            subtitle="github.com/alrescha79-cmd"
+                            subtitle="github.com/huaxteam"
                             onPress={handleOpenGitHub}
-                        />
-
-                        <SettingsItem
-                            icon="bug-report"
-                            title={t('settings.bugReport')}
-                            subtitle={t('settings.bugReportHint')}
-                            onPress={() => router.push('/settings/feedback')}
                             isLast
                         />
                     </SettingsSection>

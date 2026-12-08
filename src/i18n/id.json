@@ -798,6 +798,21 @@
     "timeZoneHint": "Pilih zona waktu lokal Anda",
     "title": "Pengaturan Waktu"
   },
+  "ussd": {
+    "codeLabel": "Kode USSD",
+    "codePlaceholder": "*123#",
+    "enterCode": "Masukkan kode USSD dulu",
+    "hint": "Contoh: *123# untuk cek pulsa atau kuota.",
+    "invalidCode": "Masukkan kode USSD yang benar, contoh *123#",
+    "noReply": "Tidak ada balasan dari modem. Coba lagi.",
+    "notSupported": "USSD tidak didukung modem ini",
+    "reply": "Balasan",
+    "send": "Kirim",
+    "sending": "Mengirim...",
+    "subtitle": "Kirim kode USSD ke modem",
+    "title": "USSD",
+    "waiting": "Menunggu balasan dari modem..."
+  },
   "webViewLogin": {
     "attempt": "Percobaan",
     "cancelConfirm": "Batalkan login?",

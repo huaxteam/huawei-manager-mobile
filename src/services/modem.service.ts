@@ -9,7 +9,7 @@ import {
   MobileDataStatus,
   FirmwareUpdateInfo
 } from '@/types';
-import { estimateLteBandwidth, parseXMLValue } from '@/utils/helpers';
+import { escapeXml, estimateLteBandwidth, parseXMLValue } from '@/utils/helpers';
 
 export class ModemService {
   private apiClient: ModemAPIClient;
@@ -969,6 +969,53 @@ export class ModemService {
     } catch (error) {
       console.error('Error clearing traffic history:', error);
       return false;
+    }
+  }
+
+  // ============ USSD ============
+
+  /**
+   * Send a USSD code (e.g. *123#) to the modem.
+   * The modem usually answers asynchronously: this only confirms the
+   * code was accepted. Poll getUssdStatus() for the reply text.
+   * ponytail: reply text comes from /api/ussd/status polling; some
+   * firmwares never return content, so callers must time out with a
+   * clear message instead of waiting forever.
+   */
+  async sendUssd(code: string): Promise<void> {
+    try {
+      const data = `<?xml version="1.0" encoding="UTF-8"?><request><content>${escapeXml(code)}</content><codeType>CodeType</codeType></request>`;
+      const response = await this.apiClient.post('/api/ussd/send', data);
+
+      const errorCode = parseXMLValue(response, 'code');
+      if (errorCode && errorCode !== '0') {
+        const err = new Error(`Failed to send USSD: error ${errorCode}`) as any;
+        err.huaweiErrorCode = errorCode;
+        throw err;
+      }
+    } catch (error) {
+      console.error('Error sending USSD:', error);
+      throw error;
+    }
+  }
+
+  async getUssdStatus(): Promise<{ content: string }> {
+    try {
+      const response = await this.apiClient.get('/api/ussd/status');
+
+      const errorCode = parseXMLValue(response, 'code');
+      if (errorCode && errorCode !== '0') {
+        const err = new Error(`USSD status not supported (error code ${errorCode})`) as any;
+        err.huaweiErrorCode = errorCode;
+        throw err;
+      }
+
+      return {
+        content: parseXMLValue(response, 'content') || parseXMLValue(response, 'Content') || '',
+      };
+    } catch (error) {
+      console.error('Error getting USSD status:', error);
+      throw error;
     }
   }
 
